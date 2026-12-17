@@ -1,11 +1,15 @@
 
-const IMAGE_CHANGE_INTERVAL = 15000;
+const IMAGE_DISPLAY_TIME = 15000;
+const TRANSITION_DURATION = 1500;
 
 async function startSlideshow() {
-    const imageElement = document.querySelector("#photo-image");
+    const images = [
+        document.querySelector("#photo-image-a"),
+        document.querySelector("#photo-image-b")
+    ];
 
-    if (!imageElement) {
-        console.error("Bild-Element nicht gefunden.");
+    if (!images[0] || !images[1]) {
+        console.error("Bildelemente nicht gefunden.");
         return;
     }
 
@@ -24,16 +28,44 @@ async function startSlideshow() {
         }
 
         let currentIndex = 0;
+        let activeImage = 0;
+
+        images[0].src = photos[0];
 
         function showNextImage() {
-            imageElement.src = photos[currentIndex];
-            currentIndex = (currentIndex + 1) % photos.length;
+            if (photos.length === 1) return;
+
+            const nextIndex = (currentIndex + 1) % photos.length;
+            const nextImage = 1 - activeImage;
+
+            images[nextImage].onload = () => {
+                images[nextImage].classList.add("active");
+                images[activeImage].classList.remove("active");
+
+                activeImage = nextImage;
+                currentIndex = nextIndex;
+
+                setTimeout(
+                    showNextImage,
+                    IMAGE_DISPLAY_TIME + TRANSITION_DURATION
+                );
+            };
+
+            images[nextImage].onerror = () => {
+                console.error("Bild konnte nicht geladen werden:", photos[nextIndex]);
+                currentIndex = nextIndex;
+
+                setTimeout(showNextImage, IMAGE_DISPLAY_TIME);
+            };
+
+            images[nextImage].src = photos[nextIndex];
         }
 
-        showNextImage();
-
         if (photos.length > 1) {
-            setInterval(showNextImage, IMAGE_CHANGE_INTERVAL);
+            setTimeout(
+                showNextImage,
+                IMAGE_DISPLAY_TIME
+            );
         }
 
     } catch (error) {

@@ -1,0 +1,23 @@
+dashboard:
+  refresh_interval: 60
+
+slideshow:
+  image_interval: 15
+  transition: fade
+  transition_duration: 1.5
+  shuffle: false
+
+weather:
+  location: "Wendeburg"
+  country: "DE"
+  refresh_interval: 1800
+
+calendar:
+  provider: "caldav"
+  refresh_interval: 300
+  max_all_day_events: 6
+  max_timed_events: 6
+
+display:
+  theme: dark
+  show_seconds: false
