@@ -1,6 +1,11 @@
 #aktivierung uvicorn per terminal: uvicorn app.main:app --app-dir backend --reload --host 0.0.0.0
 
+from pathlib import Path
+
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+
 from app.routers import health, weather
 
 app = FastAPI(
@@ -8,14 +13,33 @@ app = FastAPI(
     version="0.1.0",
 )
 
-app.include_router(
-    health.router,
-    prefix="/api",
-    tags=["Health"],
+# Pfad zum Frontend
+FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
+
+# Statische Dateien bereitstellen
+app.mount(
+    "/css",
+    StaticFiles(directory=FRONTEND_DIR / "css"),
+    name="css",
 )
 
-app.include_router(
-    weather.router,
-    prefix="/api",
-    tags=["Weather"],
+app.mount(
+    "/js",
+    StaticFiles(directory=FRONTEND_DIR / "js"),
+    name="js",
 )
+
+app.mount(
+    "/images",
+    StaticFiles(directory=FRONTEND_DIR / "images"),
+    name="images",
+)
+
+# Startseite ausliefern
+@app.get("/", include_in_schema=False)
+async def index():
+    return FileResponse(FRONTEND_DIR / "index.html")
+
+
+app.include_router(health.router, prefix="/api", tags=["Health"])
+app.include_router(weather.router, prefix="/api", tags=["Weather"])

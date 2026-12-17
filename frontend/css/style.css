@@ -1,0 +1,183 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #263746;
+    color: #263746;
+}
+
+.dashboard {
+    width: 100vw;
+    height: 100vh;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: 1.65fr 1fr;
+    gap: 20px;
+}
+
+/* Bildbereich */
+
+/* .photo-panel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    aspect-ratio: 16 / 9;
+    height: 100%;
+    background: #52677a;
+} */
+
+.photo-panel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    aspect-ratio: auto;
+    width: 100%;
+    height: 100%;
+    background: #52677a;
+}
+
+.photo-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    background: linear-gradient(135deg, #71899c, #263746);
+}
+
+.date-overlay {
+    position: absolute;
+    z-index: 1;
+    top: 25px;
+    left: 30px;
+    color: white;
+    text-shadow: 0 2px 5px #000;
+}
+
+.weekday {
+    font-size: 28px;
+}
+
+.clock {
+    font-size: 64px;
+    font-weight: bold;
+}
+
+.date {
+    font-size: 22px;
+}
+
+/* Rechte Panels */
+
+.side-panels {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 20px;
+    min-height: 0;
+}
+
+.panel {
+    background: #e2eaf0;
+    border-radius: 12px;
+    padding: 24px;
+    overflow: hidden;
+}
+
+.panel h2 {
+    margin-top: 0;
+    font-size: 32px;
+}
+
+.weather-panel,
+.calendar-panel {
+    min-height: 0;
+}
+
+.temperature {
+    font-size: 58px;
+    font-weight: bold;
+}
+
+.weather-details {
+    display: flex;
+    gap: 35px;
+    margin-top: 25px;
+}
+
+.weather-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.weather-details strong {
+    font-size: 24px;
+}
+
+.weather-details span {
+    font-size: 18px;
+}
+
+/* Kalender */
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    gap: 8px;
+}
+
+.weekdays {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 14px;
+}
+
+.days span {
+    padding: 5px;
+    font-size: 23px;
+}
+
+.today {
+    background: #315d82;
+    color: white;
+    border-radius: 50%;
+}
+
+/* Termine */
+
+.events-panel {
+    grid-column: 1 / 3;
+    min-height: 0;
+}
+
+.events-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.event-column h3 {
+    font-size: 23px;
+    border-bottom: 1px solid #bdcbd6;
+    padding-bottom: 8px;
+}
+
+.event {
+    display: flex;
+    gap: 24px;
+    padding: 8px 0;
+    font-size: 25px;
+}
+
+.event-time {
+    font-weight: bold;
+    min-width: 65px;
+}
