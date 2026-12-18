@@ -4,7 +4,7 @@
 sudo /usr/bin/systemctl start dashboard.service
 
 # Warten, bis das Dashboard erreichbar ist
-until curl -fsS http://localhost:8000/api/health >/dev/null; do
+until curl -fsS http://localhost:8000/api/health >/dev/null 2>&1; do
     sleep 2
 done
 
