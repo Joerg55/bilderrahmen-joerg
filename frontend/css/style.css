@@ -456,3 +456,39 @@ body {
 .calendar-warning {
     color: #d32f2f;
 }
+
+/* Dark Theme für Wetter, Kalender und Events */
+
+body.dark-theme .weather-panel,
+body.dark-theme .calendar-panel,
+body.dark-theme .events-panel {
+    background: #202b35;
+    background: #27313b;
+    background: #303d49;
+    color: #e6edf2;
+}
+
+/* Überschriften */
+body.dark-theme .weather-panel h2,
+body.dark-theme .calendar-panel h2,
+body.dark-theme .events-panel h3 {
+    color: #f0f4f7;
+}
+
+/* Trennlinien */
+body.dark-theme .forecast,
+body.dark-theme .forecast-day + .forecast-day,
+body.dark-theme .event-column h3 {
+    border-color: #465563;
+}
+
+/* Kalender */
+body.dark-theme .calendar-grid .today {
+    background: #3979a8;
+    color: #ffffff;
+}
+
+/* Heutiger Tag im Wetterbereich */
+body.dark-theme .forecast-today {
+    background: #2b3b49;
+}
