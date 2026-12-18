@@ -68,30 +68,35 @@
                 </div>
             </section>
 
-            <section class="panel calendar-panel">
-                <h2>Dezember 2026</h2>
+            <!-- <section class="panel calendar-panel">
+                <h2 id="calendar-month">Kalender</h2>
 
-                <div class="calendar">
-                    <div class="calendar-grid weekdays">
-                        <span>Mo</span><span>Di</span><span>Mi</span>
-                        <span>Do</span><span>Fr</span><span>Sa</span>
+                <div class="calendar-grid">
+                    <div class="weekdays">
+                        <span>Mo</span>
+                        <span>Di</span>
+                        <span>Mi</span>
+                        <span>Do</span>
+                        <span>Fr</span>
+                        <span>Sa</span>
                         <span>So</span>
                     </div>
 
-                    <div class="calendar-grid days">
-                        <span></span>
-                        <span>1</span><span>2</span><span>3</span>
-                        <span>4</span><span>5</span><span>6</span>
-                        <span>7</span><span>8</span><span>9</span>
-                        <span>10</span><span>11</span><span>12</span>
-                        <span>13</span><span>14</span><span>15</span>
-                        <span>16</span><span class="today">17</span>
-                        <span>18</span><span>19</span><span>20</span>
-                        <span>21</span><span>22</span><span>23</span>
-                        <span>24</span><span>25</span><span>26</span>
-                        <span>27</span><span>28</span><span>29</span>
-                        <span>30</span><span>31</span>
-                    </div>
+                    <div class="days" id="calendar-days"></div>
+                </div>
+            </section> -->
+
+            <section class="panel calendar-panel">
+                <h2 id="calendar-month">Kalender</h2>
+
+                <div class="calendar-grid" id="calendar-days">
+                    <span class="weekday">Mo</span>
+                    <span class="weekday">Di</span>
+                    <span class="weekday">Mi</span>
+                    <span class="weekday">Do</span>
+                    <span class="weekday">Fr</span>
+                    <span class="weekday">Sa</span>
+                    <span class="weekday">So</span>
                 </div>
             </section>
 
@@ -150,5 +155,6 @@
     <script src="/js/clock.js" defer></script>
     <script src="/js/slideshow.js" defer></script>
     <script src="/js/weather.js" defer></script>
+    <script src="/js/calendar.js" defer></script>
 </body>
 </html>
