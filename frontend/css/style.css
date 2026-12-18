@@ -154,7 +154,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-bottom: 18px;
+    padding-bottom: 24px;
 }
 
 .temperature {
@@ -176,12 +176,98 @@ body {
 }
 
 .weather-details strong {
-    font-size: 22px;
+    font-size: 27px;
 }
 
 .weather-details span {
-    font-size: 15px;
+    font-size: 19px;
 }
+
+#weather {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+.forecast {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    flex: 1;
+    min-height: 0;
+    border-top: 1px solid #bdcbd6;
+    padding-top: 8px;
+}
+
+.forecast-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 6px 3px 4px;
+    min-width: 0;
+}
+
+.forecast-day + .forecast-day {
+    border-left: 1px solid #bdcbd6;
+}
+
+.forecast-today {
+    background: #edf5f8;
+}
+
+.forecast-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+}
+
+.forecast-heading strong {
+    font-size: 23px;
+}
+
+.forecast-heading span {
+    font-size: 17px;
+}
+
+.forecast-temperatures {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    line-height: 1;
+}
+
+.forecast-temperatures strong {
+    font-size: 34px;
+    color: #269b35;
+}
+
+.forecast-temperatures span {
+    font-size: 27px;
+    color: #269b35;
+}
+
+.forecast-icon {
+    font-size: 44px;
+    margin-top: -15px;
+}
+
+.forecast-description {
+    font-size: 14px;
+    text-align: center;
+}
+
+.forecast-sun,
+.forecast-rain {
+    font-size: 18px;
+    white-space: nowrap;
+}
+
+
 
 /* Drei-Tage-Vorschau */
 
@@ -219,7 +305,7 @@ body {
 }
 
 .forecast-heading strong {
-    font-size: 19px;
+    font-size: 24px;
 }
 
 .forecast-heading span {
@@ -234,17 +320,17 @@ body {
 }
 
 .forecast-temperatures strong {
-    font-size: 29px;
+    font-size: 34px;
     color: #269b35;
 }
 
 .forecast-temperatures span {
-    font-size: 23px;
+    font-size: 30px;
     color: #269b35;
 }
 
 .forecast-icon {
-    font-size: 38px;
+    font-size: 44px;
 }
 
 .forecast-sun,
@@ -327,4 +413,9 @@ body {
 .event-time {
     font-weight: bold;
     min-width: 65px;
+}
+
+.forecast-day .forecast-sun,
+.forecast-day .forecast-rain {
+    font-size: 24px;
 }
