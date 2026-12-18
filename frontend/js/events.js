@@ -1,5 +1,15 @@
 
+let loadingEvents = false;
+
 async function loadEvents() {
+    if (loadingEvents) return;
+
+    loadingEvents = true;
+
+    const allDayContainer = document.querySelector("#all-day-events");
+    const timedContainer = document.querySelector("#timed-events");
+    const allDayHeading = allDayContainer.previousElementSibling;
+
     try {
         const response = await fetch("/api/events");
 
@@ -9,11 +19,10 @@ async function loadEvents() {
 
         const events = await response.json();
 
-        const allDayContainer = document.querySelector("#all-day-events");
-        const timedContainer = document.querySelector("#timed-events");
-
+        // Erst nach erfolgreichem Abruf die bisherigen Termine ersetzen.
         allDayContainer.innerHTML = "";
         timedContainer.innerHTML = "";
+        allDayHeading.textContent = "Ganztägig";
 
         events.forEach(event => {
             const element = document.createElement("div");
@@ -30,14 +39,17 @@ async function loadEvents() {
                     timeZone: "Europe/Berlin"
                 });
 
-                element.innerHTML = `
-                    <span class="event-time">${time}</span>
-                    <span>${event.title}</span>
-                `;
+                const timeElement = document.createElement("span");
+                timeElement.classList.add("event-time");
+                timeElement.textContent = time;
+
+                const titleElement = document.createElement("span");
+                titleElement.textContent = event.title;
+
+                element.append(timeElement, titleElement);
             }
 
-            // Maximal 6 Termine je Ereignisart:
-            // 2 Spalten mit jeweils 3 Zeilen.
+            // Maximal 6 Termine je Ereignisart.
             if (event.all_day && allDayContainer.children.length < 6) {
                 allDayContainer.appendChild(element);
             } else if (!event.all_day && timedContainer.children.length < 6) {
@@ -47,6 +59,13 @@ async function loadEvents() {
 
     } catch (error) {
         console.error("Fehler beim Laden der Termine:", error);
+        // allDayHeading.textContent =
+        //     "Ganztägig ⚠ Kalender momentan nicht erreichbar";
+
+        allDayHeading.innerHTML =
+            'Ganztägig <span class="calendar-warning">(⚠ Kalender momentan nicht erreichbar)</span>';
+    } finally {
+        loadingEvents = false;
     }
 }
 

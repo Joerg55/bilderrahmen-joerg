@@ -1,10 +1,12 @@
-from pathlib import Path
 
-from google_auth_oauthlib.flow import InstalledAppFlow
-from google.oauth2.credentials import Credentials
-from googleapiclient.discovery import build
+from pathlib import Path
 from datetime import datetime, timezone
+from threading import Lock
+
+from google.oauth2.credentials import Credentials
 from google.auth.transport.requests import Request
+from googleapiclient.discovery import build
+
 
 BASE_DIR = Path(__file__).resolve().parents[3]
 CONFIG_DIR = BASE_DIR / "config"
@@ -14,40 +16,45 @@ TOKEN_FILE = CONFIG_DIR / "token.json"
 
 SCOPES = ["https://www.googleapis.com/auth/calendar.readonly"]
 
+_auth_lock = Lock()
 
-#------------------------------------------------------------------------------
+
+# ------------------------------------------------------------
 def authenticate():
-    credentials = None
+    with _auth_lock:
 
-    if TOKEN_FILE.exists():
+        if not TOKEN_FILE.exists():
+            raise RuntimeError("Google-Anmeldung fehlt (token.json)")
+
         credentials = Credentials.from_authorized_user_file(
             TOKEN_FILE, SCOPES
         )
 
-    if credentials and credentials.expired and credentials.refresh_token:
-        credentials.refresh(Request())
+        if credentials.expired:
 
-    elif not credentials or not credentials.valid:
-        flow = InstalledAppFlow.from_client_secrets_file(
-            CLIENT_FILE, SCOPES
-        )
+            if not credentials.refresh_token:
+                raise RuntimeError("Google-Token abgelaufen, keine Erneuerung möglich")
 
-        credentials = flow.run_local_server(
-            host="127.0.0.1",
-            port=8080,
-            open_browser=False,
-        )
+            credentials.refresh(Request())
 
-    TOKEN_FILE.write_text(credentials.to_json())
+            TOKEN_FILE.write_text(credentials.to_json())
 
-    return credentials
+        if not credentials.valid:
+            raise RuntimeError("Google-Anmeldung ist ungültig")
+
+        return credentials
 
 
-#--------------------------------------------------------------------
+# ------------------------------------------------------------
 def get_events():
     credentials = authenticate()
 
-    service = build("calendar", "v3", credentials=credentials)
+    service = build(
+        "calendar",
+        "v3",
+        credentials=credentials,
+        cache_discovery=False
+    )
 
     now = datetime.now().astimezone()
     today = now.date()
@@ -72,10 +79,11 @@ def get_events():
         singleEvents=True,
         orderBy="startTime",
     ).execute()
-    
+
     return events_result.get("items", [])
 
-#--------------------------------------------------------------------
+
+# ------------------------------------------------------------
 def get_formatted_events():
     events = get_events()
     formatted_events = []

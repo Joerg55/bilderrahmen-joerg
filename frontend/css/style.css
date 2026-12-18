@@ -451,3 +451,7 @@ body {
     width: 48px;
     height: 48px;
 }
+
+.calendar-warning {
+    color: #d32f2f;
+}
