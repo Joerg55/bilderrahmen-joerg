@@ -40,4 +40,17 @@ function renderCalendar() {
     }
 }
 
+function scheduleCalendarUpdate() {
+    const now = new Date();
+    const nextMidnight = new Date(now);
+
+    nextMidnight.setHours(24, 0, 0, 0);
+
+    setTimeout(() => {
+        renderCalendar();
+        scheduleCalendarUpdate();
+    }, nextMidnight - now);
+}
+
+scheduleCalendarUpdate();
 renderCalendar();
