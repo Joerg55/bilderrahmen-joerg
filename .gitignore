@@ -8,3 +8,5 @@ data/
 .idea/
 .vscode/
 frontend/images/
+config/google-oauth.json
+config/token.json

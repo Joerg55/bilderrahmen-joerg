@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 
-from app.routers import health, weather, fotos, config
+from app.routers import health, weather, fotos, config, events
 
 app = FastAPI(
     title="Dashboard API",
@@ -32,3 +32,4 @@ app.include_router(health.router, prefix="/api", tags=["Health"])
 app.include_router(weather.router, prefix="/api", tags=["Weather"])
 app.include_router(fotos.router, prefix="/api", tags=["fotos"])
 app.include_router(config.router, prefix="/api", tags=["Config"])
+app.include_router(events.router, prefix="/api", tags=["Events"])
