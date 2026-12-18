@@ -1,7 +1,3 @@
-
-const IMAGE_DISPLAY_TIME = 15000;
-const TRANSITION_DURATION = 1500;
-
 async function startSlideshow() {
     const images = [
         document.querySelector("#photo-image-a"),
@@ -14,17 +10,37 @@ async function startSlideshow() {
     }
 
     try {
-        const response = await fetch("/api/fotos");
+        // Konfiguration laden
+        const configResponse = await fetch("/api/config");
 
-        if (!response.ok) {
-            throw new Error(`HTTP-Fehler: ${response.status}`);
+        if (!configResponse.ok) {
+            throw new Error("Konfiguration konnte nicht geladen werden.");
         }
 
-        const photos = await response.json();
+        const config = await configResponse.json();
+        const settings = config.slideshow;
+
+        const imageInterval = settings.image_interval * 1000;
+        const transitionDuration = settings.transition_duration * 1000;
+        // document.getElementById("log").textContent = `Intervall: ${settings.image_interval} Sekunden`;
+
+        // Bilder laden
+        const photosResponse = await fetch("/api/fotos");
+
+        if (!photosResponse.ok) {
+            throw new Error("Fotoliste konnte nicht geladen werden.");
+        }
+
+        let photos = await photosResponse.json();
 
         if (photos.length === 0) {
             console.warn("Keine Bilder gefunden.");
             return;
+        }
+
+        // Bilder gegebenenfalls mischen
+        if (settings.shuffle) {
+            photos = [...photos].sort(() => Math.random() - 0.5);
         }
 
         let currentIndex = 0;
@@ -47,7 +63,7 @@ async function startSlideshow() {
 
                 setTimeout(
                     showNextImage,
-                    IMAGE_DISPLAY_TIME + TRANSITION_DURATION
+                    imageInterval + transitionDuration
                 );
             };
 
@@ -55,17 +71,14 @@ async function startSlideshow() {
                 console.error("Bild konnte nicht geladen werden:", photos[nextIndex]);
                 currentIndex = nextIndex;
 
-                setTimeout(showNextImage, IMAGE_DISPLAY_TIME);
+                setTimeout(showNextImage, imageInterval);
             };
 
             images[nextImage].src = photos[nextIndex];
         }
 
         if (photos.length > 1) {
-            setTimeout(
-                showNextImage,
-                IMAGE_DISPLAY_TIME
-            );
+            setTimeout(showNextImage, imageInterval);
         }
 
     } catch (error) {

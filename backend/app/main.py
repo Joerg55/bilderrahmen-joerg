@@ -40,7 +40,7 @@ app.mount(
 async def index():
     return FileResponse(FRONTEND_DIR / "index.html")
 
-
+#router anmelden
 app.include_router(health.router, prefix="/api", tags=["Health"])
 app.include_router(weather.router, prefix="/api", tags=["Weather"])
 app.include_router(fotos.router, prefix="/api", tags=["fotos"])

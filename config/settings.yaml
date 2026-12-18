@@ -2,7 +2,7 @@ dashboard:
   refresh_interval: 60
 
 slideshow:
-  image_interval: 15
+  image_interval: 5
   transition: fade
   transition_duration: 1.5
   shuffle: false
