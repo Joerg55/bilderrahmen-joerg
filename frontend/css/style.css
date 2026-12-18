@@ -253,7 +253,7 @@ body {
 
 .forecast-icon {
     font-size: 44px;
-    margin-top: -15px;
+    margin-top: -6px;
 }
 
 .forecast-description {
@@ -327,10 +327,6 @@ body {
 .forecast-temperatures span {
     font-size: 30px;
     color: #269b35;
-}
-
-.forecast-icon {
-    font-size: 44px;
 }
 
 .forecast-sun,
@@ -418,4 +414,10 @@ body {
 .forecast-day .forecast-sun,
 .forecast-day .forecast-rain {
     font-size: 24px;
+}
+
+.forecast-icon svg {
+    display: block;
+    width: 48px;
+    height: 48px;
 }

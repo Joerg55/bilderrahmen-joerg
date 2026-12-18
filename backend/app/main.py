@@ -17,23 +17,10 @@ app = FastAPI(
 FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
 
 # Statische Dateien bereitstellen
-app.mount(
-    "/css",
-    StaticFiles(directory=FRONTEND_DIR / "css"),
-    name="css",
-)
-
-app.mount(
-    "/js",
-    StaticFiles(directory=FRONTEND_DIR / "js"),
-    name="js",
-)
-
-app.mount(
-    "/images",
-    StaticFiles(directory=FRONTEND_DIR / "images"),
-    name="images",
-)
+app.mount("/css", StaticFiles(directory=FRONTEND_DIR / "css"), name="css")
+app.mount("/js", StaticFiles(directory=FRONTEND_DIR / "js"), name="js")
+app.mount("/images", StaticFiles(directory=FRONTEND_DIR / "images"), name="images")
+app.mount("/assets", StaticFiles(directory=FRONTEND_DIR / "assets"), name="assets")
 
 # Startseite ausliefern
 @app.get("/", include_in_schema=False)
