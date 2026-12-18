@@ -7,7 +7,7 @@ router = APIRouter()
 @router.get("/weather", response_model=WeatherResponse)
 async def get_weather():
     try:
-        return weather.get_weather()
+        return await weather.get_weather()
 
     except weather.WeatherServiceUnavailable:
         raise HTTPException(
