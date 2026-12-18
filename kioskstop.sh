@@ -1,7 +1,11 @@
 #!/bin/bash
 
+# Chromium beenden
 pkill -TERM -f "chromium.*--kiosk"
 
-sleep 2
+# Uvicorn-Dienst stoppen
+sudo systemctl stop dashboard.service
 
+# Chromium-Cache löschen
+sleep 2
 rm -rf /home/pi/.cache/chromium
