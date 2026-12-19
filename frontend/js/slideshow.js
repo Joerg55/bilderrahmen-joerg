@@ -1,10 +1,17 @@
 async function startSlideshow() {
-    const images = [
-        document.querySelector("#photo-image-a"),
-        document.querySelector("#photo-image-b")
+    // const images = [
+    //     document.querySelector("#photo-image-a"),
+    //     document.querySelector("#photo-image-b")
+    // ];
+
+    const layers = [
+        document.querySelector("#photo-layer-a"),
+        document.querySelector("#photo-layer-b")
     ];
 
-    if (!images[0] || !images[1]) {
+    const images = layers.map(layer => layer.querySelector("img"));
+
+    if (layers.some(layer => !layer || !layer.querySelector("img"))) {
         console.error("Bildelemente nicht gefunden.");
         return;
     }
@@ -48,15 +55,34 @@ async function startSlideshow() {
 
         images[0].src = photos[0];
 
+        // images[0].src = photos[0];
+        layers[0].querySelector(".photo-background").style.backgroundImage = `url("${photos[0]}")`;
+
         function showNextImage() {
             if (photos.length === 1) return;
 
             const nextIndex = (currentIndex + 1) % photos.length;
             const nextImage = 1 - activeImage;
 
+            // images[nextImage].onload = () => {
+            //     images[nextImage].classList.add("active");
+            //     images[activeImage].classList.remove("active");
+
+            //     activeImage = nextImage;
+            //     currentIndex = nextIndex;
+
+            //     setTimeout(
+            //         showNextImage,
+            //         imageInterval + transitionDuration
+            //     );
+            // };
+
             images[nextImage].onload = () => {
-                images[nextImage].classList.add("active");
-                images[activeImage].classList.remove("active");
+                layers[nextImage].querySelector(".photo-background").style.backgroundImage =
+                    `url("${photos[nextIndex]}")`;
+
+                layers[nextImage].classList.add("active");
+                layers[activeImage].classList.remove("active");
 
                 activeImage = nextImage;
                 currentIndex = nextIndex;

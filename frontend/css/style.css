@@ -51,7 +51,7 @@ body {
     object-fit: cover;
 } */
 
-.photo-image {
+/* .photo-image {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -63,6 +63,36 @@ body {
 
 .photo-image.active {
     opacity: 1;
+} */
+
+.photo-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+.photo-layer.active {
+    opacity: 1;
+}
+
+.photo-background {
+    position: absolute;
+    inset: -20px;
+    background-position: center;
+    background-size: cover;
+    filter: blur(15px);
+    transform: scale(1.05);
+}
+
+.photo-layer img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
 }
 
 .date-overlay {
