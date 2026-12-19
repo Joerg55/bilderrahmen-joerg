@@ -19,5 +19,5 @@ calendar:
   max_timed_events: 6
 
 display:
-  theme: dark
+  theme: light
   show_seconds: false
