@@ -1,6 +1,5 @@
 //<div>${day.weather_code}</div>
 
-
 function getWeatherIcon(code) {
     let icon;
 
@@ -23,14 +22,13 @@ function getWeatherIcon(code) {
     return `<svg aria-hidden="true"><use href="/assets/weather-icons.svg#${icon}"></use></svg>`;
 }
 
-
-
-
+//-----------------------------------------------------------------------------
 function getWindDirection(degrees) {
     const directions = ["N", "NO", "O", "SO", "S", "SW", "W", "NW"];
     return directions[Math.round(degrees / 45) % 8];
 }
 
+//-----------------------------------------------------------------------------
 function formatForecastDate(dateString, index) {
     if (index === 0) return "Heute";
     if (index === 1) return "Morgen";
@@ -40,8 +38,14 @@ function formatForecastDate(dateString, index) {
     }).format(new Date(`${dateString}T12:00:00`));
 }
 
+//-----------------------------------------------------------------------------
 async function loadWeather() {
+    if (loadingWeather) return;
+
+    loadingWeather = true;
+
     const weatherElement = document.getElementById("weather");
+    const weatherHeading = document.querySelector(".weather-panel h2");
 
     try {
         const response = await fetch("/api/weather");
@@ -74,8 +78,6 @@ async function loadWeather() {
         const forecastElement = document.getElementById("forecast");
 
         forecastElement.innerHTML = weather.forecast.map((day, index) => {
-            const date = new Date(`${day.date}T12:00:00`);
-
             return `
                 <div class="forecast-day ${index === 0 ? "forecast-today" : ""}">
                     <div class="forecast-heading">
@@ -85,17 +87,12 @@ async function loadWeather() {
                         <strong>${Math.round(day.temperature_max)}°</strong>
                         <span>${Math.round(day.temperature_min)}°</span>
                     </div>
-
-                    
                     <div class="forecast-icon">
                         ${getWeatherIcon(day.weather_code)}
                     </div>
-
-
                     <div class="forecast-sun">
                         ☀ ${day.sunshine_hours.toLocaleString("de-DE")} h
                     </div>
-
                     <div class="forecast-rain">
                         💧 ${day.precipitation_probability} %
                     </div>
@@ -103,11 +100,43 @@ async function loadWeather() {
             `;
         }).join("");
 
+        // Warnsymbol entfernen und normales Intervall setzen
+        weatherHeading.querySelector(".weather-warning")?.remove();
+        setWeatherInterval(NORMAL_INTERVAL);
+
     } catch (error) {
         console.error("Wetterdaten konnten nicht geladen werden:", error);
-        weatherElement.textContent = "Wetterdaten momentan nicht verfügbar.";
+
+        // Warnsymbol ergänzen
+        if (!weatherHeading.querySelector(".weather-warning")) {
+            weatherHeading.insertAdjacentHTML(
+                "beforeend",
+                ' <span class="weather-warning" title="Wetterserver nicht erreichbar">⚠️</span>'
+            );
+        }
+
+        // Bei Fehler jede Minute erneut versuchen
+        setWeatherInterval(RETRY_INTERVAL);
+
+    } finally {
+        loadingWeather = false;
     }
 }
 
+//-----------------------------------------------------------------------------
+function setWeatherInterval(interval) {
+    if (weatherInterval) {
+        clearInterval(weatherInterval);
+    }
+
+    weatherInterval = setInterval(loadWeather, interval);
+}
+
+//-----------------------------------------------------------------------------
+const NORMAL_INTERVAL = 15 * 60 * 1000;
+const RETRY_INTERVAL = 60 * 1000;
+
+let weatherInterval = null;
+let loadingWeather = false;
+
 loadWeather();
-setInterval(loadWeather, 15 * 60 * 1000);

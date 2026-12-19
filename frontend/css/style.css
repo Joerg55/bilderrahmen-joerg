@@ -151,6 +151,12 @@ body {
     margin-bottom: 12px;
 }
 
+.weather-warning {
+    color: #e53935;
+    font-size: 0.8em;
+    margin-left: 8px;
+}
+
 .current-weather {
     display: flex;
     align-items: center;
