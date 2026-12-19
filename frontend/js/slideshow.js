@@ -1,3 +1,4 @@
+
 async function startSlideshow() {
     const images = [
         document.querySelector("#photo-image-a"),
@@ -22,7 +23,6 @@ async function startSlideshow() {
 
         const imageInterval = settings.image_interval * 1000;
         const transitionDuration = settings.transition_duration * 1000;
-        // document.getElementById("log").textContent = `Intervall: ${settings.image_interval} Sekunden`;
 
         // Bilder laden
         const photosResponse = await fetch("/api/fotos");
@@ -49,7 +49,7 @@ async function startSlideshow() {
         images[0].src = photos[0];
 
         function showNextImage() {
-            if (photos.length === 1) return;
+            if (photos.length <= 1) return;
 
             const nextIndex = (currentIndex + 1) % photos.length;
             const nextImage = 1 - activeImage;
@@ -68,18 +68,58 @@ async function startSlideshow() {
             };
 
             images[nextImage].onerror = () => {
-                console.error("Bild konnte nicht geladen werden:", photos[nextIndex]);
-                currentIndex = nextIndex;
+                console.error(
+                    "Bild konnte nicht geladen werden:",
+                    photos[nextIndex]
+                );
 
+                currentIndex = nextIndex;
                 setTimeout(showNextImage, imageInterval);
             };
 
             images[nextImage].src = photos[nextIndex];
         }
 
+        // Fotoliste alle 10 Minuten aktualisieren
+        async function updatePhotos() {
+            try {
+                const response = await fetch("/api/fotos");
+
+                if (!response.ok) {
+                    throw new Error("Fotoliste konnte nicht aktualisiert werden.");
+                }
+
+                let newPhotos = await response.json();
+
+                if (newPhotos.length === 0) return;
+
+                if (settings.shuffle) {
+                    newPhotos = [...newPhotos].sort(
+                        () => Math.random() - 0.5
+                    );
+                }
+
+                const currentPhoto = images[activeImage].getAttribute("src");
+
+                photos = newPhotos;
+
+                const newIndex = photos.indexOf(currentPhoto);
+
+                currentIndex = newIndex !== -1 ? newIndex : 0;
+
+            } catch (error) {
+                console.error(
+                    "Fehler beim Aktualisieren der Fotoliste:",
+                    error
+                );
+            }
+        }
+
         if (photos.length > 1) {
             setTimeout(showNextImage, imageInterval);
         }
+
+        setInterval(updatePhotos, 10 * 60 * 1000);
 
     } catch (error) {
         console.error("Fotodiashow konnte nicht gestartet werden:", error);
